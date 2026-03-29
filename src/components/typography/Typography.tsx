@@ -9,7 +9,7 @@ interface HeadingProps {
 }
 
 export function Heading({ level = 2, children, className, gold }: HeadingProps) {
-  const Tag = `h${level}` as keyof JSX.IntrinsicElements;
+  const Tag = `h${level}` as any;
   return (
     <Tag className={cn(gold && "gold-gradient", className)}>
       {children}
