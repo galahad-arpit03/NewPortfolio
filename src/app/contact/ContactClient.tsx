@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { CONTACT_HERO, CONTACT_INFO, QUICK_CONTACT, FAQ } from "@/features/contact/ContactData";
+import { CONTACT_HERO, CONTACT_INFO, FAQ } from "@/features/contact/ContactData";
 import { Container } from "@/components/layout/Container";
 import { HeroCard, DecoFrame } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -137,15 +137,7 @@ export function ContactPageClient() {
             </form>
           </div>
 
-          {/* Quick contact options */}
-          <div className="grid grid-cols-3 gap-4 mt-6">
-            {QUICK_CONTACT.map((qc) => (
-              <div key={qc.id} className="art-deco-card p-4 text-center cursor-pointer hover:scale-105 transition-transform">
-                <span className="text-2xl md:text-3xl block mb-2">{qc.icon}</span>
-                <span className="text-xs md:text-sm font-bold text-[var(--text-primary)]">{qc.label}</span>
-              </div>
-            ))}
-          </div>
+
         </motion.div>
       </motion.div>
 

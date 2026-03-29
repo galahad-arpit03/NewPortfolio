@@ -7,38 +7,34 @@ export const CONTACT_HERO = {
 };
 
 export const CONTACT_INFO = [
-  { id: "email", icon: "✉️", label: "EMAIL", value: "arpit@developer.dev", href: "mailto:arpit@developer.dev" },
-  { id: "linkedin", icon: "🔗", label: "LINKEDIN", value: "/in/arpit-dev", href: "https://linkedin.com/in/arpit-dev" },
-  { id: "github", icon: "🐙", label: "GITHUB", value: "/arpit-dev", href: "https://github.com/arpit-dev" },
-  { id: "twitter", icon: "🐦", label: "TWITTER/X", value: "@arpit_dev", href: "https://twitter.com/arpit_dev" },
-  { id: "location", icon: "📍", label: "LOCATION", value: "India", href: null },
+  { id: "email", icon: "✉️", label: "EMAIL", value: "Email Me", href: "mailto:arpitgupta00090@gmail.com" },
+  { id: "linkedin", icon: "🔗", label: "LINKEDIN", value: "LinkedIn", href: "https://www.linkedin.com/in/arpitgdev/" },
+  { id: "github", icon: "🐙", label: "GITHUB", value: "GitHub", href: "https://github.com/galahad-arpit03" },
+  { id: "portfolio", icon: "🌐", label: "PORTFOLIO", value: "arpitg.me", href: "https://arpitg.me" },
+  { id: "phone", icon: "📞", label: "PHONE", value: "+91 7697823349", href: "tel:+917697823349" },
 ];
 
-export const QUICK_CONTACT = [
-  { id: "whatsapp", icon: "💬", label: "WHATSAPP" },
-  { id: "calendly", icon: "📅", label: "CALENDLY" },
-  { id: "call", icon: "📞", label: "SCHEDULE CALL" },
-];
+export const QUICK_CONTACT = [];
 
 export const FAQ = [
   {
     id: "faq1",
-    question: "What services do you offer?",
-    answer: "Full-stack development, web applications, API design, system architecture, performance optimization, and technical consulting.",
+    question: "What web frameworks do you specialize in?",
+    answer: "I specialize in React.js, Next.js, HTML5, CSS3, and modern UI libraries like Tailwind CSS, GSAP, and ShadCN UI.",
   },
   {
     id: "faq2",
-    question: "What's your preferred tech stack?",
-    answer: "React/Next.js for frontend, Node.js/Spring Boot for backend, PostgreSQL/MongoDB for databases, and Docker for deployment.",
+    question: "Are you available for freelance projects or full-time roles?",
+    answer: "Yes, I am currently open to exciting opportunities where I can contribute to dynamic, user-focused web applications.",
   },
   {
     id: "faq3",
-    question: "Do you take on freelance projects?",
-    answer: "Yes! I'm currently available for freelance work and collaborations. Reach out with your project details and timeline.",
+    question: "What databases and backend technologies do you use?",
+    answer: "I primarily work with Node.js, and utilize databases such as MySQL, and MongoDB. I also use Firebase for backend services.",
   },
   {
     id: "faq4",
-    question: "How quickly do you respond?",
-    answer: "I typically respond within 24 hours during weekdays. For urgent inquiries, mention \"URGENT\" in the subject line.",
+    question: "How do you handle UI/UX design?",
+    answer: "I am a Google UI/UX course certified developer. I focus on creating responsive, accessible, and visually appealing interfaces out of wireframes and modern design paradigms.",
   },
 ];

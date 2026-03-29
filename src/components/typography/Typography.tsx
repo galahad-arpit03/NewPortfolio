@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import React, { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface HeadingProps {
@@ -9,7 +9,7 @@ interface HeadingProps {
 }
 
 export function Heading({ level = 2, children, className, gold }: HeadingProps) {
-  const Tag = `h${level}` as any;
+  const Tag = `h${level}` as React.ElementType;
   return (
     <Tag className={cn(gold && "gold-gradient", className)}>
       {children}

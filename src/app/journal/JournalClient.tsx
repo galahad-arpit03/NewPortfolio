@@ -7,35 +7,36 @@ import { Container } from "@/components/layout/Container";
 import { HeroCard, DecoFrame } from "@/components/ui/Card";
 import { Badge, Pill } from "@/components/ui/Badge";
 import { Divider } from "@/components/ui/Divider";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StatCard } from "@/components/ui/StatCard";
 import { GoldGradientText } from "@/components/typography/Typography";
 import { fadeInUp, staggerContainer, staggerItem, VIEWPORT_OPTS } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 import type { BlogPost } from "@/types/journal";
+import Link from "next/link";
 
 function BlogCard({ post }: { post: BlogPost }) {
   return (
-    <div className="blog-card">
-      <div className="blog-image w-full h-44 flex items-center justify-center">
-        <span className="text-5xl opacity-50 text-[var(--bg-card)]">{post.emoji}</span>
+    <div className="blog-card flex flex-col h-full rounded-md overflow-hidden relative">
+      <Link href={`/journal/${post.slug}`} className="absolute inset-0 z-10" aria-label={`Read ${post.title}`} />
+      <div className="blog-image w-full h-44 flex items-center justify-center bg-[var(--bg-primary)] border-b border-[var(--border-secondary)]">
+        <span className="text-5xl opacity-50">{post.emoji}</span>
       </div>
       <div className="blog-content p-6 flex flex-col flex-1">
         <div className="flex items-center gap-3 mb-3">
-          <Pill active className="text-xs py-1">{post.category}</Pill>
+          <Pill active className="text-xs py-1 z-20 relative pointer-events-none">{post.category}</Pill>
           <span className="text-sm text-[var(--text-secondary)]">{post.date}</span>
         </div>
-        <h3 className="text-lg font-bold text-[var(--text-primary)] mb-3 leading-snug hover:text-[var(--border-primary)] transition-colors cursor-pointer">{post.title}</h3>
+        <h3 className="text-lg font-bold text-[var(--text-primary)] mb-3 leading-snug hover:text-[var(--border-primary)] transition-colors relative z-20 pointer-events-none">{post.title}</h3>
         <p className="text-[var(--text-primary)] opacity-80 text-sm leading-relaxed mb-4 flex-1">{post.excerpt}</p>
-        <div className="flex flex-wrap gap-1 mt-2">
+        <div className="flex flex-wrap gap-1 mt-2 z-20 relative pointer-events-none">
           {post.tags.map((tag) => (
             <span key={tag} className="blog-tag">{tag}</span>
           ))}
         </div>
       </div>
-      <div className="blog-footer px-6 py-4 border-t border-[var(--border-secondary)] flex justify-between items-center">
+      <div className="blog-footer px-6 py-4 border-t border-[var(--border-secondary)] flex justify-between items-center bg-[var(--bg-card)]">
         <span className="text-xs text-[var(--text-secondary)]">{post.readTime}</span>
-        <a href="#" className="text-[var(--text-secondary)] font-bold tracking-wider text-sm hover:text-[var(--border-primary)] transition-colors hover:translate-x-1 inline-block">READ ✦</a>
+        <span className="text-[var(--text-secondary)] font-bold tracking-wider text-sm hover:text-[var(--border-primary)] transition-colors hover:translate-x-1 inline-block">READ ✦</span>
       </div>
     </div>
   );
@@ -101,7 +102,7 @@ export function JournalPageClient() {
           </div>
           <div className="border-t border-[var(--border-secondary)] px-6 md:px-8 py-5 flex justify-between items-center">
             <span className="text-sm text-[var(--text-secondary)]">{FEATURED_POST.readTime}</span>
-            <a href="#" className="text-[var(--text-secondary)] font-bold tracking-wider hover:text-[var(--border-primary)] transition-colors hover:translate-x-1 inline-flex items-center gap-2 text-sm">READ FULL ARTICLE ✦</a>
+            <Link href={`/journal/${FEATURED_POST.slug}`} className="text-[var(--text-secondary)] z-20 relative font-bold tracking-wider hover:text-[var(--border-primary)] transition-colors hover:translate-x-1 inline-flex items-center gap-2 text-sm">READ FULL ARTICLE ✦</Link>
           </div>
         </div>
       </motion.div>

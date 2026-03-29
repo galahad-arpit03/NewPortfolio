@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Divider } from "@/components/ui/Divider";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StatCard } from "@/components/ui/StatCard";
-import { GoldGradientText, SignatureLine } from "@/components/typography/Typography";
+import { GoldGradientText } from "@/components/typography/Typography";
 import { fadeInUp, staggerContainer, staggerItem, VIEWPORT_OPTS } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/project";
