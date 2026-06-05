@@ -3,7 +3,15 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  ABOUT_HERO, ABOUT_STATS, EDUCATION, EXPERIENCE, HOBBIES, PHILOSOPHY,
+  ABOUT_HERO,
+  ABOUT_STATS,
+  EDUCATION,
+  EXPERIENCE,
+  HOBBIES,
+  PHILOSOPHY,
+  CERTIFICATIONS,
+  TRAININGS,
+  ACHIEVEMENTS,
 } from "@/features/about/AboutData";
 import { Container } from "@/components/layout/Container";
 import { HeroCard, DecoFrame } from "@/components/ui/Card";
@@ -115,6 +123,88 @@ export function AboutPageClient() {
               ))}
             </div>
           </motion.div>
+        </div>
+      </motion.section>
+
+      <Divider />
+
+      {/* ── Certifications & Training ── */}
+      <motion.section className="mb-12" variants={staggerContainer} initial="hidden" whileInView="visible" viewport={VIEWPORT_OPTS}>
+        <motion.div variants={staggerItem} className="mb-10">
+          <SectionHeader eyebrow="QUALIFICATIONS" title="CERTIFICATIONS & TRAININGS" eyebrowChar="◈" />
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Certifications */}
+          <motion.div variants={staggerItem}>
+            <div className="art-deco-card p-8 h-full">
+              <div className="flex items-center gap-4 mb-6 pt-2">
+                <div className="deco-icon w-14 h-14"><span className="text-2xl">📜</span></div>
+                <h3 className="text-2xl font-bold text-[var(--text-primary)]">CERTIFICATIONS</h3>
+              </div>
+              <div className="space-y-6">
+                {CERTIFICATIONS.map((cert) => (
+                  <div key={cert.id} className="flex gap-4 border-b border-[var(--border-secondary)] pb-4 last:border-none last:pb-0">
+                    <div className="text-[var(--border-primary)] text-xl pt-0.5">✦</div>
+                    <div>
+                      <div className="text-lg font-bold text-[var(--text-primary)]">{cert.title}</div>
+                      <div className="text-sm text-[var(--text-secondary)] tracking-wider mt-1">{cert.issuer.toUpperCase()}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Trainings */}
+          <motion.div variants={staggerItem}>
+            <div className="art-deco-card p-8 h-full">
+              <div className="flex items-center gap-4 mb-6 pt-2">
+                <div className="deco-icon w-14 h-14"><span className="text-2xl">🧠</span></div>
+                <h3 className="text-2xl font-bold text-[var(--text-primary)]">TRAINING & WORKSHOPS</h3>
+              </div>
+              <div className="space-y-6">
+                {TRAININGS.map((train) => (
+                  <div key={train.id} className="flex gap-4 border-b border-[var(--border-secondary)] pb-4 last:border-none last:pb-0">
+                    <div className="text-[var(--border-primary)] text-xl pt-0.5">◈</div>
+                    <div>
+                      <div className="text-lg font-bold text-[var(--text-primary)]">{train.title}</div>
+                      <div className="text-sm text-[var(--text-secondary)] tracking-wider mt-1">{train.provider.toUpperCase()}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </motion.section>
+
+      <Divider />
+
+      {/* ── Achievements ── */}
+      <motion.section className="mb-12" variants={staggerContainer} initial="hidden" whileInView="visible" viewport={VIEWPORT_OPTS}>
+        <motion.div variants={staggerItem} className="mb-10">
+          <SectionHeader eyebrow="MILESTONES" title="ACHIEVEMENTS & ACTIVITIES" eyebrowChar="✦" />
+        </motion.div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {ACHIEVEMENTS.map((ach) => (
+            <motion.div key={ach.id} variants={staggerItem}>
+              <div className="art-deco-card p-6 h-full flex flex-col justify-between">
+                <div>
+                  <div className="flex justify-between items-start mb-4 pt-2">
+                    <div className="deco-icon w-12 h-12">
+                      <span className="text-xl">🌟</span>
+                    </div>
+                    <span className="text-xs font-mono text-[var(--text-secondary)] tracking-widest uppercase">✦ AWARD</span>
+                  </div>
+                  <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">{ach.title}</h3>
+                  <div className="text-sm text-[var(--border-primary)] italic mb-3 font-semibold">{ach.role}</div>
+                  <p className="text-[var(--text-primary)] opacity-85 text-xs leading-relaxed">{ach.description}</p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </motion.section>
 

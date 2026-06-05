@@ -137,9 +137,9 @@ export default function HomePage() {
               initial="hidden"
               animate="visible"
             >
-              <div className="relative">
+              <div className="relative w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] md:w-[350px] md:h-[350px] lg:w-[380px] lg:h-[380px] mx-auto">
                 {/* Profile frame */}
-                <div className="deco-frame w-full max-w-xs md:max-w-sm mx-auto aspect-square">
+                <div className="deco-frame w-full h-full">
                   <div className="w-full h-full bg-gradient-to-br from-[var(--border-secondary)] to-[var(--border-primary)] flex items-center justify-center relative overflow-hidden">
                     <div className="absolute inset-0 opacity-10">
                       <div className="ornament text-4xl">◈ ✦ ◈ ✦</div>
@@ -151,28 +151,30 @@ export default function HomePage() {
                 </div>
 
                 {/* Float cards */}
-                <div className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 art-deco-card p-4 z-10">
-                  <div className="flex items-center space-x-3">
-                    <div className="deco-icon w-12 h-12"><span className="text-xl">⚙️</span></div>
-                    <div>
-                      <div className="text-2xl font-bold gold-gradient">2+</div>
-                      <div className="text-xs tracking-wider text-[var(--text-primary)]">YEARS EXP.</div>
+                <div className="flex flex-row gap-4 mt-6 md:mt-0 md:contents">
+                  <div className="flex-1 md:absolute md:-bottom-6 md:-left-6 art-deco-card p-4 z-10">
+                    <div className="flex items-center space-x-3">
+                      <div className="deco-icon w-12 h-12"><span className="text-xl">⚙️</span></div>
+                      <div>
+                        <div className="text-xl md:text-2xl font-bold gold-gradient">2</div>
+                        <div className="text-[10px] md:text-xs tracking-wider text-[var(--text-primary)]">INTERNSHIPS</div>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="absolute -top-4 -right-2 sm:-top-6 sm:-right-6 art-deco-card p-4 z-10">
-                  <div className="flex items-center space-x-3">
-                    <div className="deco-icon w-12 h-12"><span className="text-xl">✦</span></div>
-                    <div>
-                      <div className="text-2xl font-bold gold-gradient">10+</div>
-                      <div className="text-xs tracking-wider text-[var(--text-primary)]">PROJECTS</div>
+                  <div className="flex-1 md:absolute md:-top-6 md:-right-6 art-deco-card p-4 z-10">
+                    <div className="flex items-center space-x-3">
+                      <div className="deco-icon w-12 h-12"><span className="text-xl">✦</span></div>
+                      <div>
+                        <div className="text-xl md:text-2xl font-bold gold-gradient">10+</div>
+                        <div className="text-[10px] md:text-xs tracking-wider text-[var(--text-primary)]">PROJECTS</div>
+                      </div>
                     </div>
                   </div>
                 </div>
 
                 {/* Corner accents */}
-                <div className="absolute top-10 -left-10 text-6xl opacity-10 rotate-12" style={{ color: "var(--ornament-color)" }}>◈</div>
-                <div className="absolute bottom-10 -right-10 text-6xl opacity-10 -rotate-12" style={{ color: "var(--ornament-color)" }}>✦</div>
+                <div className="hidden md:block absolute top-10 -left-10 text-6xl opacity-10 rotate-12" style={{ color: "var(--ornament-color)" }}>◈</div>
+                <div className="hidden md:block absolute bottom-10 -right-10 text-6xl opacity-10 -rotate-12" style={{ color: "var(--ornament-color)" }}>✦</div>
               </div>
             </motion.div>
           </div>

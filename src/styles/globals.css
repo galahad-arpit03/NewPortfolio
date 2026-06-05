@@ -660,14 +660,25 @@ body {
 
 .theme-icon {
   position: absolute;
-  top: 5px;
+  top: 2px;
+  width: 22px;
+  height: 22px;
   font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   z-index: 1;
   pointer-events: none;
+  line-height: 1;
 }
 
-.sun-icon { right: 8px; color: #ffd700; }
-.moon-icon { left: 8px; color: #f1f5f9; }
+.sun-icon {
+  left: 2px;
+}
+
+.moon-icon {
+  left: 32px;
+}
 
 /* ─── Stat Number ────────────────────────────────────────── */
 .stat-number {

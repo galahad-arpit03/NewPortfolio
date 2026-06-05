@@ -4,16 +4,16 @@ import { BlogPost } from "@/types/journal";
 export const HERO_DATA = {
   badges: ["EST. 2024", "INDIA ◈"],
   eyebrow: "THE PORTFOLIO OF",
-  name: "ARPIT",
-  subtitle: "Full Stack Developer",
-  tagline: "& Problem Solver",
+  name: "ARPIT GUPTA",
+  subtitle: "Full Stack / Frontend Developer",
+  tagline: "& UI/UX Designer",
   description:
-    "I'm a FullStack Developer with expertise in building dynamic, user-focused web applications. I craft responsive interfaces and deliver high-quality software solutions.",
-  signature: "Arpit",
+    "Full Stack / Frontend Developer with expertise in building dynamic, user-focused web applications. Skilled in developing responsive, visually appealing, and high-performance web applications while delivering seamless user experiences.",
+  signature: "Arpit Gupta",
   craftedWith: ["NEXT.JS", "REACT.JS", "TAILWIND", "NODE", "MONGODB", "TYPESCRIPT"],
   stats: [
     { value: "10+", label: "PROJECTS" },
-    { value: "2+", label: "YEARS EXP." },
+    { value: "2+", label: "INTERNSHIPS" },
   ],
 };
 

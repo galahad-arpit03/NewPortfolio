@@ -1,7 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { SKILLS_HERO, SKILL_CATEGORIES, DESIGN_SKILLS, DESIGN_PRINCIPLES, LANGUAGES } from "@/features/skills/SkillsData";
+import {
+  SKILLS_HERO,
+  SKILL_CATEGORIES,
+  SOFT_SKILLS,
+  ADDITIONAL_EXPERTISE,
+  LANGUAGES_KNOWN,
+} from "@/features/skills/SkillsData";
 import { Container } from "@/components/layout/Container";
 import { HeroCard, DecoFrame } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -79,35 +85,69 @@ export function SkillsPageClient() {
 
       <Divider />
 
-      {/* Design Skills */}
+      {/* Additional Expertise */}
       <motion.section className="mb-12" variants={staggerContainer} initial="hidden" whileInView="visible" viewport={VIEWPORT_OPTS}>
         <motion.div variants={staggerItem} className="mb-10">
-          <SectionHeader eyebrow="CREATIVE SIDE" title="DESIGN & UI/UX" />
+          <SectionHeader eyebrow="DOMAINS & METHODS" title="ADDITIONAL EXPERTISE" eyebrowChar="◈" />
+        </motion.div>
+        <motion.div variants={staggerItem}>
+          <div className="art-deco-card p-8">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
+              {ADDITIONAL_EXPERTISE.map((exp, idx) => (
+                <div key={exp} className="flex items-center gap-4 p-4 border border-[var(--border-secondary)] bg-[var(--bg-primary)] hover:border-[var(--border-primary)] transition-colors rounded-sm">
+                  <div className="text-[var(--border-primary)] font-bold text-lg select-none">
+                    {String(idx + 1).padStart(2, "0")}.
+                  </div>
+                  <span className="text-base text-[var(--text-primary)] tracking-wide font-medium">
+                    {exp}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+      </motion.section>
+
+      <Divider />
+
+      {/* Soft Skills & Languages */}
+      <motion.section className="mb-12" variants={staggerContainer} initial="hidden" whileInView="visible" viewport={VIEWPORT_OPTS}>
+        <motion.div variants={staggerItem} className="mb-10">
+          <SectionHeader eyebrow="PEOPLE & CULTURE" title="SOFT SKILLS & LANGUAGES" eyebrowChar="✦" />
         </motion.div>
         <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+          {/* Soft Skills */}
           <motion.div variants={staggerItem}>
-            <div className="art-deco-card p-8">
+            <div className="art-deco-card p-8 h-full">
               <div className="flex items-center gap-4 mb-6 pt-2">
-                <div className="deco-icon w-14 h-14"><span className="text-2xl">🎯</span></div>
-                <h3 className="text-xl md:text-2xl font-bold text-[var(--text-primary)]">DESIGN TOOLS</h3>
+                <div className="deco-icon w-14 h-14"><span className="text-2xl">🧠</span></div>
+                <h3 className="text-xl md:text-2xl font-bold text-[var(--text-primary)]">SOFT SKILLS</h3>
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>{DESIGN_SKILLS.map((s) => <SkillBar key={s.name} name={s.name} level={s.level} />)}</div>
-                <div>{DESIGN_PRINCIPLES.map((s) => <SkillBar key={s.name} name={s.name} level={s.level} />)}</div>
+              <div className="flex flex-wrap gap-2.5">
+                {SOFT_SKILLS.map((skill) => (
+                  <span key={skill} className="bg-[var(--bg-primary)] border-2 border-[var(--border-secondary)] hover:border-[var(--border-primary)] text-[var(--text-primary)] text-sm px-4 py-2 shadow-[2px_2px_0_var(--shadow-sec)] transition-all select-none font-medium">
+                    ✦ {skill}
+                  </span>
+                ))}
               </div>
             </div>
           </motion.div>
+
+          {/* Languages */}
           <motion.div variants={staggerItem}>
             <div className="art-deco-card p-8 h-full">
               <div className="flex items-center gap-4 mb-6 pt-2">
                 <div className="deco-icon w-14 h-14"><span className="text-2xl">🌐</span></div>
-                <h3 className="text-xl md:text-2xl font-bold text-[var(--text-primary)]">LANGUAGES</h3>
+                <h3 className="text-xl md:text-2xl font-bold text-[var(--text-primary)]">LANGUAGES KNOWN</h3>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                {LANGUAGES.map((lang) => (
-                  <div key={lang.name} className="flex flex-col items-center justify-center gap-2 p-3 border-2 border-[var(--border-primary)] bg-[var(--bg-card)] shadow-[4px_4px_0_var(--shadow-sec)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_var(--shadow)] transition-all cursor-default text-center">
-                    <span className="text-2xl">{lang.emoji}</span>
-                    <span className="text-xs font-bold text-[var(--text-primary)] tracking-wider">{lang.name}</span>
+              <div className="grid grid-cols-2 gap-4">
+                {LANGUAGES_KNOWN.map((lang) => (
+                  <div key={lang.name} className="flex flex-col items-center justify-center gap-3 p-5 border-2 border-[var(--border-primary)] bg-[var(--bg-card)] shadow-[4px_4px_0_var(--shadow-sec)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0_var(--shadow)] transition-all cursor-default text-center">
+                    <span className="text-4xl">{lang.emoji}</span>
+                    <span className="text-lg font-bold text-[var(--text-primary)] tracking-wider">{lang.name}</span>
+                    <span className="text-xs font-mono text-[var(--border-primary)] tracking-widest font-bold bg-[var(--bg-primary)] px-2 py-0.5 border border-[var(--border-secondary)]">
+                      {lang.level}
+                    </span>
                   </div>
                 ))}
               </div>
